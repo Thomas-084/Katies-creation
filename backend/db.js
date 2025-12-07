@@ -37,6 +37,49 @@ const db = new sqlite3.Database('./database.db', (err) => {
       if (err) console.error("❌ Error creating vegetables table:", err);
       else insertSampleVegetables();
     });
+
+    // -----------------------------------------------------------
+    // --- Razorpay Orders Table ---
+    // -----------------------------------------------------------
+    db.run(`
+      CREATE TABLE IF NOT EXISTS orders (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        razorpay_order_id TEXT UNIQUE NOT NULL,
+        amount INTEGER NOT NULL,
+        currency TEXT DEFAULT 'INR',
+        receipt TEXT,
+        status TEXT DEFAULT 'created', 
+        notes TEXT,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+      )
+    `, (err) => {
+      if (err) console.error("❌ Error creating orders table:", err);
+      else console.log("📦 Orders table ready");
+    });
+
+    // -----------------------------------------------------------
+    // --- Razorpay Payments Table ---
+    // -----------------------------------------------------------
+    db.run(`
+      CREATE TABLE IF NOT EXISTS payments (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        order_id INTEGER NOT NULL,
+        razorpay_payment_id TEXT UNIQUE NOT NULL,
+        razorpay_order_id TEXT NOT NULL,
+        razorpay_signature TEXT NOT NULL,
+        status TEXT DEFAULT 'verified',
+        method TEXT,
+        amount INTEGER,
+        email TEXT,
+        contact TEXT,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (order_id) REFERENCES orders(id)
+      )
+    `, (err) => {
+      if (err) console.error("❌ Error creating payments table:", err);
+      else console.log("💳 Payments table ready");
+    });
+
   }
 });
 

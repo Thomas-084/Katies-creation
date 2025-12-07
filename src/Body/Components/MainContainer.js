@@ -2,6 +2,7 @@ import "./MainContainer.css";
 import ProductItems from "./ProductItems";
 import { FiChevronRight } from "react-icons/fi";
 import { FiChevronLeft } from "react-icons/fi";
+// import RazorpayButton from "./../../../src/components/RazorpayButton";
 
 function MainContainer(props) {
   const mpcartvaluehandler = (x, name, amt, img) => {
@@ -13,6 +14,11 @@ function MainContainer(props) {
       <div className="itemcotainer">
         <div className="ProductHeading">
           <h2>Fresh Vegetables</h2>
+          {/* <div> */}
+            {/* <h2>Checkout</h2> */}
+            {/* Billing form, summary... */}
+            {/* <RazorpayButton /> */}
+          {/* </div> */}
           <div className="Productheadingsidenote">
             <a href="#" className="Vewmore">
               <span>View more</span>
